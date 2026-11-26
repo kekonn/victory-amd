@@ -122,7 +122,9 @@ extern "system" fn open_file(_: Factory, path: *const u16, iid: *const Guid, out
     const GENERIC_READ: u32 = 0x8000_0000;
     const FILE_SHARE_READ: u32 = 1;
     const OPEN_EXISTING: u32 = 3;
-    if path.is_null() {
+    // Checked first: `put` refuses a null `out` only after the file is open,
+    // and the handle would leak.
+    if path.is_null() || out.is_null() {
         return E_INVALIDARG;
     }
     // Goes through `files`, so paths on our virtual drives work too.
@@ -205,6 +207,11 @@ extern "system" fn create_queue(
     let Some(desc) = (unsafe { desc.as_ref() }) else {
         return E_INVALIDARG;
     };
+    // Checked before the lane is made: `put` refuses a null `out` only
+    // after, and the lane would never be closed.
+    if out.is_null() {
+        return E_INVALIDARG;
+    }
     let name = text(desc.name);
     tracing::info!(
         source = desc.source_type,
