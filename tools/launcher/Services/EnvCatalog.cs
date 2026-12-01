@@ -119,6 +119,14 @@ public static class EnvCatalog
         new("VICTORY_PORT_CBV", "Experimental CBV Port", "Experimental",
             "Enables VICTORY_PORT_CBV=1, VICTORY_PORT_CBV_PLACE=1, VICTORY_PORT_CBV_SHADOW=2.",
             "Can increase FPS on some scenes; disable if you see missing geometry or crashes.",
+            "0", new[] { "0", "1" }),
+        new("VICTORY_PORT_CONSTANTS_ORDER", "In-Place Indirect Ordering (Port #1)", "Display",
+            "With VICTORY_PORT_CONSTANTS=1, indirect draws whose arguments the GPU reads in place are prepared one at a time right before they run.",
+            "Fixes trees and palms dropping out and flickering lamp-lit rooms. On by default; 0 only to compare.",
+            "1", new[] { "1", "0" }),
+        new("VICTORY_PORT_COPIES", "Table Copy Hooks (Port #2)", "Experimental",
+            "With VICTORY_PORT_DESCRIPTORS=1, the title's descriptor-table copies also mark the slots they write.",
+            "Off by default: it did not stop the vegetation flicker (that is VICTORY_PORT_CONSTANTS_ORDER) and costs CPU.",
             "0", new[] { "0", "1" })
     };
 

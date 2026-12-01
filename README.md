@@ -97,6 +97,9 @@ The launcher's **Advanced switches** box takes `KEY=value` pairs separated by `;
 | `VICTORY_TEXTURE_MAX=512` | Texture size cap (512 or 1024) |
 | `VICTORY_FIDELITYFX_FRAMEGEN=0` / `1` / `4` | Frame generation off / FSR 3 / FSR 4 |
 | `VICTORY_FSR_VERSION=3` | FSR 3 instead of FSR 4 |
+| `VICTORY_PORT_CONSTANTS_ORDER=0` | Turn off the vegetation and lamp-lit room flicker fix (on by default with `VICTORY_PORT_CONSTANTS=1`; for comparing only) |
+| `VICTORY_PORT_COPIES=1` | Descriptor-table copies also mark their slots (port #2; off by default, costs CPU) |
+| `VICTORY_BVH_FAULTS_ALL=<pages>` | Ray tracing: how many pages of title memory may be taken from faults in all (default 2048; diagnostic) |
 
 ## Troubleshooting
 
