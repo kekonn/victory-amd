@@ -590,8 +590,8 @@ Use these exact values as the Balanced baseline (copied from `RAZDA4A XEN.bat` o
 | `VICTORY_SNAPSHOT_POOL` | `32` | Safe: `24`. |
 | `VICTORY_MEMORY_MAP` | `0` | |
 | `VICTORY_FILE_PHYSICAL` | `auto` | `1` force on, `0` force off, `auto` = on only if RAM is 20 GiB or less **and** the target volume is a verified NVMe SSD. Never auto-enables on SATA/HDD. Low-commit and Safe force `1`. Source: `crates/victory-hle/src/modules/xmem.rs`. |
-| `VICTORY_STAGING_BAR` | `0` | |
-| `VICTORY_SEND_BAR` | `0` | |
+| `VICTORY_STAGING_BAR` | `1` | Texture staging in resizable-BAR card memory; falls back to system memory without ReBAR. `0` turns it off. |
+| `VICTORY_SEND_BAR` | `1` | Submission uploads in resizable-BAR card memory; falls back without ReBAR. `0` turns it off (A/B it: it measured a slower submit thread on NVIDIA). |
 | `VICTORY_CARD_BUFFERS_MIN_KB` | **unset** | Leave unset on Balanced so 8 GB cards can auto-use a safer minimum. Safe sets `128`. Do not "helpfully" write `64`. |
 
 **Always set**

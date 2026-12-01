@@ -486,10 +486,13 @@ impl Drop for StagingPiece {
 
 /// `bytes` of upload memory, all zeros: the buffer it lies in, where in
 /// that buffer, and its mapping. `None`: not pooled.
-/// `VICTORY_STAGING_BAR=1`: staging blocks in resizable-BAR card memory (off by default).
+/// `VICTORY_STAGING_BAR`: staging blocks in resizable-BAR card memory (on by
+/// default, `0` turns it off). Without resizable BAR, or with the card over
+/// its budget, blocks go to the PC's memory as before; with it, texture
+/// staging takes none of the PC's RAM.
 fn staging_bar() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("VICTORY_STAGING_BAR").is_some_and(|v| v == "1"))
+    *ON.get_or_init(|| std::env::var_os("VICTORY_STAGING_BAR").is_none_or(|v| v != "0"))
 }
 
 /// Cap for `STAGING` blocks allocated in `NON_LOCAL` (shared PC GPU memory) when

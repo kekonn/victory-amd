@@ -220,8 +220,8 @@ public static class EnvCatalog
             ["VICTORY_SNAPSHOT_POOL"] = "32",
             ["VICTORY_MEMORY_MAP"] = "0",
             ["VICTORY_FILE_PHYSICAL"] = "auto",
-            ["VICTORY_STAGING_BAR"] = "0",
-            ["VICTORY_SEND_BAR"] = "0",
+            ["VICTORY_STAGING_BAR"] = "1",
+            ["VICTORY_SEND_BAR"] = "1",
             ["VICTORY_KBM_PC"] = "1",
             ["VICTORY_PANEL"] = "1",
             ["VICTORY_PANEL_POS"] = "top-right"
